@@ -1,13 +1,9 @@
 ﻿using CrudStudentsFile.Domain.Entities;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Serialization;
 using System.ServiceModel;
 using System.ServiceModel.Web;
-using System.Text;
 
-namespace CrudStudentsFile.Distributed.WebServices
+namespace CrudStudentsFile.Distributed.WebServices.Contracts
 {
     // NOTA: puede usar el comando "Rename" del menú "Refactorizar" para cambiar el nombre de interfaz "IService1" en el código y en el archivo de configuración a la vez.
     [ServiceContract]
@@ -22,12 +18,12 @@ namespace CrudStudentsFile.Distributed.WebServices
         int UpdateStudent(Student student);
 
         [OperationContract]
-        [WebInvoke(Method = "DELETE", UriTemplate = "/DeleteStudent/{studentId}", ResponseFormat = WebMessageFormat.Json)]
-        int DeleteStudent(string studentId);
+        [WebInvoke(Method = "DELETE", UriTemplate = "/DeleteStudent/{id}", ResponseFormat = WebMessageFormat.Json)]
+        int DeleteStudent(string id);
 
         [OperationContract]
-        [WebInvoke(Method = "GET", UriTemplate = "/GetStudentById/{studentId}", ResponseFormat = WebMessageFormat.Json)]
-        int GetStudentById(string studentId);
+        [WebInvoke(Method = "GET", UriTemplate = "/GetStudentById/{id}", ResponseFormat = WebMessageFormat.Json)]
+        int GetStudentById(string id);
 
         [OperationContract]
         [WebInvoke(Method = "GET", UriTemplate = "/GetStudents", ResponseFormat = WebMessageFormat.Json)]
