@@ -1,4 +1,5 @@
 ﻿using Autofac;
+using CrudStudentsFile.Application.Services.AutofacModules;
 using CrudStudentsFile.Application.Services.Contracts;
 using CrudStudentsFile.Application.Services.Implementations;
 using CrudStudentsFile.Domain.Entities;
