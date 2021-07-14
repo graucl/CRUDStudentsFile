@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31424.327
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1. Distributed Web Service Layer", "1. Distributed Web Service Layer", "{5830AE01-79BA-4F53-9EEF-9D5910CE267F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2.  Application Layer", "2.  Application Layer", "{3C0507CA-8B42-416A-B52C-C668F5D703D4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3. Domain Layer", "3. Domain Layer", "{465799B9-9114-4DF4-A820-A66D576FD3EF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4. Infrastructure Layer", "4. Infrastructure Layer", "{8E4F79C3-2BE4-450B-B4AD-4C5B434A220B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Distributed.WebServices", "CrudStudentsFile.Distributed.WebServices\CrudStudentsFile.Distributed.WebServices.csproj", "{DA56AD0D-F76D-43D4-ADC0-82ABFA7CCC8C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Domain.Entities", "CrudStudentsFile.Domain.Entities\CrudStudentsFile.Domain.Entities.csproj", "{94402A93-A34D-4FC7-958B-AE2BC1B0456C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Application.Services", "CrudStudentsFile.Application.Services\CrudStudentsFile.Application.Services.csproj", "{F9FF1A72-FE4D-4F48-97CD-235D7D8A1273}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Infrastructure.Repository", "CrudStudentsFile.Infrastructure.Repository\CrudStudentsFile.Infrastructure.Repository.csproj", "{38263AB4-FD70-4582-BE9C-CC4C7CA50B0D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DA56AD0D-F76D-43D4-ADC0-82ABFA7CCC8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA56AD0D-F76D-43D4-ADC0-82ABFA7CCC8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA56AD0D-F76D-43D4-ADC0-82ABFA7CCC8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA56AD0D-F76D-43D4-ADC0-82ABFA7CCC8C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94402A93-A34D-4FC7-958B-AE2BC1B0456C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94402A93-A34D-4FC7-958B-AE2BC1B0456C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94402A93-A34D-4FC7-958B-AE2BC1B0456C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94402A93-A34D-4FC7-958B-AE2BC1B0456C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9FF1A72-FE4D-4F48-97CD-235D7D8A1273}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9FF1A72-FE4D-4F48-97CD-235D7D8A1273}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9FF1A72-FE4D-4F48-97CD-235D7D8A1273}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9FF1A72-FE4D-4F48-97CD-235D7D8A1273}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38263AB4-FD70-4582-BE9C-CC4C7CA50B0D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38263AB4-FD70-4582-BE9C-CC4C7CA50B0D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38263AB4-FD70-4582-BE9C-CC4C7CA50B0D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38263AB4-FD70-4582-BE9C-CC4C7CA50B0D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DA56AD0D-F76D-43D4-ADC0-82ABFA7CCC8C} = {5830AE01-79BA-4F53-9EEF-9D5910CE267F}
+		{94402A93-A34D-4FC7-958B-AE2BC1B0456C} = {465799B9-9114-4DF4-A820-A66D576FD3EF}
+		{F9FF1A72-FE4D-4F48-97CD-235D7D8A1273} = {3C0507CA-8B42-416A-B52C-C668F5D703D4}
+		{38263AB4-FD70-4582-BE9C-CC4C7CA50B0D} = {8E4F79C3-2BE4-450B-B4AD-4C5B434A220B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1FF64CDE-A247-4C04-82B0-172455D68F8E}
+	EndGlobalSection
+EndGlobal
