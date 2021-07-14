@@ -1,11 +1,8 @@
-﻿using CrudStudentsFile.Domain.Entities;
+﻿using CrudStudentsFile.Application.Services.Contracts;
+using CrudStudentsFile.Distributed.WebServices.Contracts;
+using CrudStudentsFile.Domain.Entities;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Serialization;
-using System.ServiceModel;
-using System.ServiceModel.Web;
-using System.Text;
 
 namespace CrudStudentsFile.Distributed.WebServices
 {
@@ -13,29 +10,41 @@ namespace CrudStudentsFile.Distributed.WebServices
     // NOTE: para iniciar el Cliente de prueba WCF para probar este servicio, seleccione Service1.svc o Service1.svc.cs en el Explorador de soluciones e inicie la depuración.
     public class StudentWebService : IStudentWebService
     {
+        private readonly IStudentAppService<Student> _studentAppService;
+
+        public StudentWebService()
+        {
+
+        }
+
+        public StudentWebService(IStudentAppService<Student> studentAppService)
+        {
+            this._studentAppService = studentAppService;
+        }
+
         public int AddStudent(Student student)
         {
-            throw new NotImplementedException();
+            return _studentAppService.Add(student);
         }
 
-        public int DeleteStudent(string studentId)
+        public int DeleteStudent(string id)
         {
-            throw new NotImplementedException();
+            return _studentAppService.Delete(Convert.ToInt32(id));
         }
 
-        public int GetStudentById(string studentId)
+        public int GetStudentById(string id)
         {
-            throw new NotImplementedException();
+            return _studentAppService.GetById(Convert.ToInt32(id));
         }
 
         public List<Student> GetStudents()
         {
-            throw new NotImplementedException();
+            return _studentAppService.GetAll();
         }
 
         public int UpdateStudent(Student student)
         {
-            throw new NotImplementedException();
+            return _studentAppService.Update(student);
         }
     }
 }

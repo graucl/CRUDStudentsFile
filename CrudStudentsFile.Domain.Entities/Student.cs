@@ -1,14 +1,27 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Runtime.Serialization;
 
 namespace CrudStudentsFile.Domain.Entities
 {
+    [DataContract]
     public class Student
     {
+        [DataMember]
+        [Required]
         public int StudentId { get; set; }
+
+        [DataMember]
         public string Name { get; set; }
+
+        [DataMember]
         public string Surname { get; set; }
+
+        [DataMember]
         public DateTime Birthday { get; set; }
+
+        [DataMember]
         public int Age { get; set; }
 
         public Student()

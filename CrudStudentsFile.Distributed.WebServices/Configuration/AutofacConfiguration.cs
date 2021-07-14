@@ -2,6 +2,7 @@
 using CrudStudentsFile.Application.Services.AutofacModules;
 using CrudStudentsFile.Application.Services.Contracts;
 using CrudStudentsFile.Application.Services.Implementations;
+using CrudStudentsFile.Distributed.WebServices.Contracts;
 using CrudStudentsFile.Domain.Entities;
 
 namespace CrudStudentsFile.Distributed.WebServices.Configuration

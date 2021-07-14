@@ -1,1 +1,3 @@
-﻿<%@ ServiceHost Language="C#" Debug="true" Service="CrudStudentsFile.Distributed.WebServices.StudentWebService" CodeBehind="StudentWebService.svc.cs" %>
+﻿<%@ ServiceHost Language="C#" Debug="true"
+    Service="CrudStudentsFile.Distributed.WebServices.Contracts.IStudentWebService, CrudStudentsFile.Distributed.WebServices"
+    Factory="Autofac.Integration.Wcf.AutofacServiceHostFactory, Autofac.Integration.Wcf" %>
