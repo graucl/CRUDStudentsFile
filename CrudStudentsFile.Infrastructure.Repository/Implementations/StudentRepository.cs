@@ -9,9 +9,13 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations
 {
     public class StudentRepository : IStudentRepository<Student>
     {
+        private string txtFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ConfigurationManager.AppSettings.Get("TxtFile"));
+
         public Student Add(Student model)
         {
-            throw new NotImplementedException();
+            var register = model.StudentId + "," + model.Name + "," + model.Surname + "," + model.Birthday.ToString("dd-MM-yyyy") + "," + model.Age;
+            File.AppendAllText(txtFile, register + Environment.NewLine);
+            return GetById(model.StudentId);
         }
 
         public bool Delete(int id)
@@ -26,7 +30,23 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations
 
         public Student GetById(int id)
         {
-            throw new NotImplementedException();
+            var student = new Student();
+            var line = "";
+            using (StreamReader sr = new StreamReader(txtFile))
+            {
+                while ((line = sr.ReadLine()) != null)
+                {
+                    var parameters = line.Split(',');
+                    if (id.ToString() == parameters[0])
+                    {
+                        student = new Student(Convert.ToInt32(parameters[0]), parameters[1], parameters[2],
+                                                DateTime.Parse(parameters[3]), Convert.ToInt32(parameters[4]));
+                        break;
+                    }
+                }
+            }
+
+            return student;
         }
 
         public Student Update(Student model)
