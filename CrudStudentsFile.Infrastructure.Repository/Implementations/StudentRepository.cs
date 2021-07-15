@@ -2,17 +2,19 @@
 using CrudStudentsFile.Infrastructure.Repository.Contracts;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 
 namespace CrudStudentsFile.Infrastructure.Repository.Implementations
 {
     public class StudentRepository : IStudentRepository<Student>
     {
-        public int Add(Student model)
+        public Student Add(Student model)
         {
             throw new NotImplementedException();
         }
 
-        public int Delete(int id)
+        public bool Delete(int id)
         {
             throw new NotImplementedException();
         }
@@ -22,12 +24,12 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations
             throw new NotImplementedException();
         }
 
-        public int GetById(int id)
+        public Student GetById(int id)
         {
             throw new NotImplementedException();
         }
 
-        public int Update(Student model)
+        public Student Update(Student model)
         {
             throw new NotImplementedException();
         }

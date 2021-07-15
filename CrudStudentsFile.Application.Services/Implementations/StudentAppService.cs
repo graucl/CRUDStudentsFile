@@ -24,13 +24,13 @@ namespace CrudStudentsFile.Application.Services.Implementations
             }
         }
 
-        public int Add(Student model)
+        public Student Add(Student model)
         {
             model.Age = GetAge(model.Birthday);
             return _studentRepository.Add(model);
         }
 
-        public int Delete(int id)
+        public bool Delete(int id)
         {
             return _studentRepository.Delete(id);
         }
@@ -49,12 +49,12 @@ namespace CrudStudentsFile.Application.Services.Implementations
             return _studentRepository.GetAll();
         }
 
-        public int GetById(int id)
+        public Student GetById(int id)
         {
             return _studentRepository.GetById(id);
         }
 
-        public int Update(Student model)
+        public Student Update(Student model)
         {
             return _studentRepository.Update(model);
         }

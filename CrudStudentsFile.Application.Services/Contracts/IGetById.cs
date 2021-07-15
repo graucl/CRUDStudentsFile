@@ -4,8 +4,8 @@ using System.Text;
 
 namespace CrudStudentsFile.Application.Services.Contracts
 {
-    public interface IGetById
+    public interface IGetById<T>
     {
-        int GetById(int id);
+        T GetById(int id);
     }
 }

@@ -6,6 +6,6 @@ namespace CrudStudentsFile.Infrastructure.Repository.Contracts
 {
     public interface IUpdate<T>
     {
-        int Update(T model);
+        T Update(T model);
     }
 }

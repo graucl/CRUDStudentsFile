@@ -6,6 +6,6 @@ namespace CrudStudentsFile.Infrastructure.Repository.Contracts
 {
     public interface IDelete
     {
-        int Delete(int id);
+        bool Delete(int id);
     }
 }

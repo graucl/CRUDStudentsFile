@@ -4,7 +4,7 @@ using System.Text;
 
 namespace CrudStudentsFile.Application.Services.Contracts
 {
-    public interface IStudentAppService<Student> : IAdd<Student>, IUpdate<Student>, IDelete, IGetById, IGetAll<Student>
+    public interface IStudentAppService<Student> : IAdd<Student>, IUpdate<Student>, IDelete, IGetById<Student>, IGetAll<Student>
     {
         int GetAge(DateTime date);
     }
