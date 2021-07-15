@@ -1,35 +1,62 @@
 ﻿using CrudStudentsFile.Application.Services.Contracts;
 using CrudStudentsFile.Domain.Entities;
+using CrudStudentsFile.Infrastructure.Repository.Contracts;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 
 namespace CrudStudentsFile.Application.Services.Implementations
 {
     public class StudentAppService : IStudentAppService<Student>
     {
+        private readonly IStudentRepository<Student> _studentRepository;
+
+        public StudentAppService(IStudentRepository<Student> studentRepository)
+        {
+            this._studentRepository = studentRepository;
+
+            var relativePath = ConfigurationManager.AppSettings.Get("TxtFile");
+            var txtFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativePath);
+            if (!File.Exists(txtFile))
+            {
+                File.Create(txtFile).Close();
+            }
+        }
+
         public int Add(Student model)
         {
-            throw new NotImplementedException();
+            model.Age = GetAge(model.Birthday);
+            return _studentRepository.Add(model);
         }
 
         public int Delete(int id)
         {
-            throw new NotImplementedException();
+            return _studentRepository.Delete(id);
+        }
+
+        public int GetAge(DateTime date)
+        {
+            DateTime zeroTime = new DateTime(1, 1, 1);
+            TimeSpan span = DateTime.Now - date;
+            int age = (zeroTime + span).Year - 1;
+
+            return age;
         }
 
         public List<Student> GetAll()
         {
-            throw new NotImplementedException();
+            return _studentRepository.GetAll();
         }
 
         public int GetById(int id)
         {
-            throw new NotImplementedException();
+            return _studentRepository.GetById(id);
         }
 
         public int Update(Student model)
         {
-            throw new NotImplementedException();
+            return _studentRepository.Update(model);
         }
     }
 }
