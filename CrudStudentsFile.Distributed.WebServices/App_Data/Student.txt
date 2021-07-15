@@ -1,2 +1,0 @@
-1,Bruce,Banner,15-07-1980,40
-2,Obi-Wan,Kenobi,15-07-1985,35
