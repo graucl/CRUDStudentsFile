@@ -32,7 +32,7 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations
                 while ((line = sr.ReadLine()) != null)
                 {
                     var parameters = line.Split(',');
-                    
+
                     var student = new Student(Convert.ToInt32(parameters[0]), parameters[1], parameters[2],
                                             DateTime.Parse(parameters[3]), Convert.ToInt32(parameters[4]));
 
@@ -47,7 +47,7 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations
         {
             var student = new Student();
             var line = "";
-            using (StreamReader sr = new StreamReader(txtFile))
+            using (var sr = new StreamReader(txtFile))
             {
                 while ((line = sr.ReadLine()) != null)
                 {
@@ -66,7 +66,25 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations
 
         public Student Update(Student model)
         {
-            throw new NotImplementedException();
+            var register = model.StudentId + "," + model.Name + "," + model.Surname + "," + model.Birthday.ToString("dd-MM-yyyy") + "," + model.Age;
+            string[] lines = File.ReadAllLines(txtFile);
+            using (var sw = new StreamWriter(txtFile))
+            {
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    var parameters = lines[i].Split(',');
+                    if (model.StudentId.ToString() == parameters[0])
+                    {
+                        sw.WriteLine(register);
+                    }
+                    else
+                    {
+                        sw.WriteLine(lines[i]);
+                    }
+                }
+            }
+
+            return GetById(model.StudentId);
         }
     }
 }
