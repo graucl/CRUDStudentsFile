@@ -11,19 +11,19 @@ namespace CrudStudentsFile.Distributed.WebServices.Contracts
     {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/AddStudent", ResponseFormat = WebMessageFormat.Json, RequestFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Bare)]
-        int AddStudent(Student student);
+        Student AddStudent(Student student);
 
         [OperationContract]
         [WebInvoke(Method = "PUT", UriTemplate = "/UpdateStudent", ResponseFormat = WebMessageFormat.Json)]
-        int UpdateStudent(Student student);
+        Student UpdateStudent(Student student);
 
         [OperationContract]
         [WebInvoke(Method = "DELETE", UriTemplate = "/DeleteStudent/{id}", ResponseFormat = WebMessageFormat.Json)]
-        int DeleteStudent(string id);
+        bool DeleteStudent(string id);
 
         [OperationContract]
         [WebInvoke(Method = "GET", UriTemplate = "/GetStudentById/{id}", ResponseFormat = WebMessageFormat.Json)]
-        int GetStudentById(string id);
+        Student GetStudentById(string id);
 
         [OperationContract]
         [WebInvoke(Method = "GET", UriTemplate = "/GetStudents", ResponseFormat = WebMessageFormat.Json)]

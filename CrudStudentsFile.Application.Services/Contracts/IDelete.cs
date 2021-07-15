@@ -6,6 +6,6 @@ namespace CrudStudentsFile.Application.Services.Contracts
 {
     public interface IDelete
     {
-        int Delete(int id);
+        bool Delete(int id);
     }
 }

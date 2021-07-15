@@ -22,17 +22,17 @@ namespace CrudStudentsFile.Distributed.WebServices
             this._studentAppService = studentAppService;
         }
 
-        public int AddStudent(Student student)
+        public Student AddStudent(Student student)
         {
             return _studentAppService.Add(student);
         }
 
-        public int DeleteStudent(string id)
+        public bool DeleteStudent(string id)
         {
             return _studentAppService.Delete(Convert.ToInt32(id));
         }
 
-        public int GetStudentById(string id)
+        public Student GetStudentById(string id)
         {
             return _studentAppService.GetById(Convert.ToInt32(id));
         }
@@ -42,7 +42,7 @@ namespace CrudStudentsFile.Distributed.WebServices
             return _studentAppService.GetAll();
         }
 
-        public int UpdateStudent(Student student)
+        public Student UpdateStudent(Student student)
         {
             return _studentAppService.Update(student);
         }
