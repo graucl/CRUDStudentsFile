@@ -20,7 +20,29 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations
 
         public bool Delete(int id)
         {
-            throw new NotImplementedException();
+            string[] lines = File.ReadAllLines(txtFile);
+            using (var sw = new StreamWriter(txtFile))
+            {
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    var parameters = lines[i].Split(',');
+                    if (id.ToString() != parameters[0])
+                    {
+                        sw.WriteLine(lines[i]);
+                    }
+                }
+            }
+
+            var student = GetById(id);
+
+            if (student == null)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         public List<Student> GetAll()
@@ -45,7 +67,7 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations
 
         public Student GetById(int id)
         {
-            var student = new Student();
+            Student student = null;
             var line = "";
             using (var sr = new StreamReader(txtFile))
             {
