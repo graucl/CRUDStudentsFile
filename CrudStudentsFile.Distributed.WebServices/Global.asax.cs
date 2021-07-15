@@ -10,6 +10,7 @@ namespace CrudStudentsFile.Distributed.WebServices
 
         protected void Application_Start(object sender, EventArgs e)
         {
+            log4net.Config.XmlConfigurator.Configure();
             IContainer container = AutofacConfiguration.Configure();
             AutofacHostFactory.Container = container;
         }
