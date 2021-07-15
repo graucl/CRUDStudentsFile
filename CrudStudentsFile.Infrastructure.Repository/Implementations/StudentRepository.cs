@@ -25,7 +25,22 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations
 
         public List<Student> GetAll()
         {
-            throw new NotImplementedException();
+            var listStudents = new List<Student>();
+            var line = "";
+            using (StreamReader sr = new StreamReader(txtFile))
+            {
+                while ((line = sr.ReadLine()) != null)
+                {
+                    var parameters = line.Split(',');
+                    
+                    var student = new Student(Convert.ToInt32(parameters[0]), parameters[1], parameters[2],
+                                            DateTime.Parse(parameters[3]), Convert.ToInt32(parameters[4]));
+
+                    listStudents.Add(student);
+                }
+            }
+
+            return listStudents;
         }
 
         public Student GetById(int id)
