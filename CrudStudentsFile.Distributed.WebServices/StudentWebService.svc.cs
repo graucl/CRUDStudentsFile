@@ -1,8 +1,10 @@
 ﻿using CrudStudentsFile.Application.Services.Contracts;
 using CrudStudentsFile.Distributed.WebServices.Contracts;
 using CrudStudentsFile.Domain.Entities;
+using log4net;
 using System;
 using System.Collections.Generic;
+using System.ServiceModel;
 
 namespace CrudStudentsFile.Distributed.WebServices
 {
@@ -11,40 +13,87 @@ namespace CrudStudentsFile.Distributed.WebServices
     public class StudentWebService : IStudentWebService
     {
         private readonly IStudentAppService<Student> _studentAppService;
+        private readonly ILog _log;
 
         public StudentWebService()
         {
 
         }
 
-        public StudentWebService(IStudentAppService<Student> studentAppService)
+        public StudentWebService(IStudentAppService<Student> studentAppService, ILog log)
         {
             this._studentAppService = studentAppService;
+            this._log = log;
         }
 
         public Student AddStudent(Student student)
         {
-            return _studentAppService.Add(student);
+            try
+            {
+               var result = _studentAppService.Add(student);
+               return result;
+            }
+            catch (FaultException Ex)
+            {
+                _log.Error("Error: " + Ex.Message);
+                return null;
+            }
         }
 
         public bool DeleteStudent(string id)
         {
-            return _studentAppService.Delete(Convert.ToInt32(id));
+            try
+            {
+                var result = _studentAppService.Delete(Convert.ToInt32(id));
+                return result;
+            }
+            catch (FaultException Ex)
+            {
+                _log.Error("Error: " + Ex.Message);
+                return false;
+            }
         }
 
         public Student GetStudentById(string id)
         {
-            return _studentAppService.GetById(Convert.ToInt32(id));
+            try
+            {
+                var result = _studentAppService.GetById(Convert.ToInt32(id));
+                return result;
+            }
+            catch (FaultException Ex)
+            {
+                _log.Error("Error: " + Ex.Message);
+                return null;
+            }
         }
 
         public List<Student> GetStudents()
         {
-            return _studentAppService.GetAll();
+            try
+            {
+                var result = _studentAppService.GetAll();
+                return result;
+            }
+            catch (FaultException Ex)
+            {
+                _log.Error("Error: " + Ex.Message);
+                return null;
+            }
         }
 
         public Student UpdateStudent(Student student)
         {
-            return _studentAppService.Update(student);
+            try
+            {
+                var result = _studentAppService.Update(student);
+                return result;
+            }
+            catch (FaultException Ex)
+            {
+                _log.Error("Error: " + Ex.Message);
+                return null;
+            }
         }
     }
 }
