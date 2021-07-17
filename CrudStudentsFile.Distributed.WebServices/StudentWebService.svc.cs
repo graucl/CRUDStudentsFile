@@ -36,7 +36,7 @@ namespace CrudStudentsFile.Distributed.WebServices
             catch (FaultException Ex)
             {
                 _log.Error("Error: " + Ex.Message);
-                throw new FaultException(Ex.ToString());
+                return null;
             }
         }
 
@@ -50,14 +50,12 @@ namespace CrudStudentsFile.Distributed.WebServices
             catch (FaultException Ex)
             {
                 _log.Error("Error: " + Ex.Message);
-                throw new FaultException(Ex.ToString());
+                return false;
             }
         }
 
         public Student GetStudentById(string id)
         {
-            _log.Error("erqwerqwreq");
-
             try
             {
                 var result = _studentAppService.GetById(Convert.ToInt32(id));
@@ -66,8 +64,8 @@ namespace CrudStudentsFile.Distributed.WebServices
             catch (FaultException Ex)
             {
                 _log.Error("Error: " + Ex.Message);
-                throw new FaultException(Ex.ToString());
-            } 
+                return null;
+            }
         }
 
         public List<Student> GetStudents()
@@ -80,7 +78,7 @@ namespace CrudStudentsFile.Distributed.WebServices
             catch (FaultException Ex)
             {
                 _log.Error("Error: " + Ex.Message);
-                throw new FaultException(Ex.ToString());
+                return null;
             }
         }
 
@@ -94,7 +92,7 @@ namespace CrudStudentsFile.Distributed.WebServices
             catch (FaultException Ex)
             {
                 _log.Error("Error: " + Ex.Message);
-                throw new FaultException(Ex.ToString());
+                return null;
             }
         }
     }
