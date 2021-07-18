@@ -60,7 +60,33 @@ namespace CrudStudentsFile.Infrastructure.Repository.Implementations.Tests
         [TestMethod()]
         public void GetByIdTest()
         {
-            Assert.Fail();
+            using (var mock = AutoMock.GetLoose())
+            {
+                Student student = new Student
+                {
+                    StudentId = 1,
+                    Name = "Lluís",
+                    Surname = "Grau",
+                    Birthday = DateTime.Today
+
+                };
+
+                mock.Mock<IStudentRepository<Student>>().
+                        Setup(studentRepository => studentRepository.Add(student)).
+                        Returns(student);
+
+                mock.Mock<IStudentRepository<Student>>().
+                        Setup(studentRepository => studentRepository.GetById(student.StudentId)).
+                        Returns(student);
+
+                var mockedStudentRepository =
+                    mock.Create<IStudentRepository<Student>>();
+
+                var addedStudent = mockedStudentRepository.Add(student);
+                var expectedStudent = mockedStudentRepository.GetById(student.StudentId);
+
+                Assert.IsTrue(student.Equals(expectedStudent));
+            }
         }
 
         [TestMethod()]
