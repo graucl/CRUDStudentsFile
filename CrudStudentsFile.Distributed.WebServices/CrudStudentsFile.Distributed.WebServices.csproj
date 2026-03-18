@@ -98,17 +98,13 @@
   <ItemGroup>
     <Content Include="Global.asax" />
     <Content Include="StudentWebService.svc" />
+    <Content Include="Types.xml" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Configuration\AutofacConfiguration.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
-    </Compile>
-    <Compile Include="Resource1.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resource1.resx</DependentUpon>
     </Compile>
     <Compile Include="StudentWebService.svc.cs">
       <DependentUpon>StudentWebService.svc</DependentUpon>
@@ -137,12 +133,6 @@
       <Project>{94402a93-a34d-4fc7-958b-ae2bc1b0456c}</Project>
       <Name>CrudStudentsFile.Domain.Entities</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Resource1.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resource1.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

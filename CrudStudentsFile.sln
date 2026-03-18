@@ -21,15 +21,17 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CrudStudentsFile.Infrastruc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Distributed.WebServices.Unit.Tests", "CrudStudentsFile.Distributed.WebServices.Unit.Tests\CrudStudentsFile.Distributed.WebServices.Unit.Tests.csproj", "{22AED6D0-13AD-4EE0-BF1E-BE4BC0E8B362}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Application.Services.Unit.Tests", "CrudStudentsFile.Application.Services.Unit.Tests\CrudStudentsFile.Application.Services.Unit.Tests.csproj", "{84C60AA6-12CB-4CF6-8BD9-568BB2EF65B8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CrudStudentsFile.Application.Services.Unit.Tests", "CrudStudentsFile.Application.Services.Unit.Tests\CrudStudentsFile.Application.Services.Unit.Tests.csproj", "{84C60AA6-12CB-4CF6-8BD9-568BB2EF65B8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Infrastructure.Repository.Unit.Tests", "CrudStudentsFile.Infrastructure.Repository.Unit.Tests\CrudStudentsFile.Infrastructure.Repository.Unit.Tests.csproj", "{BF1F6A8A-213D-4EB2-B19D-453C72920B53}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CrudStudentsFile.Infrastructure.Repository.Unit.Tests", "CrudStudentsFile.Infrastructure.Repository.Unit.Tests\CrudStudentsFile.Infrastructure.Repository.Unit.Tests.csproj", "{BF1F6A8A-213D-4EB2-B19D-453C72920B53}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Distributed.WebServices.Integration.Tests", "CrudStudentsFile.Distributed.WebServices.Integration.Tests\CrudStudentsFile.Distributed.WebServices.Integration.Tests.csproj", "{36831FF3-6ED9-4400-A731-1F90AA89ED69}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Application.Services.Integration.Tests", "CrudStudentsFile.Application.Services.Integration.Tests\CrudStudentsFile.Application.Services.Integration.Tests.csproj", "{6E57B5CE-9E71-4BF5-B44B-55F8D5D765F8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CrudStudentsFile.Application.Services.Integration.Tests", "CrudStudentsFile.Application.Services.Integration.Tests\CrudStudentsFile.Application.Services.Integration.Tests.csproj", "{6E57B5CE-9E71-4BF5-B44B-55F8D5D765F8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Infrastructure.Repository.Integration.Tests", "CrudStudentsFile.Infrastructure.Repository.Integration.Tests\CrudStudentsFile.Infrastructure.Repository.Integration.Tests.csproj", "{B32678A3-FD28-4068-ADD4-E2C5BB3CF7A1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CrudStudentsFile.Infrastructure.Repository.Integration.Tests", "CrudStudentsFile.Infrastructure.Repository.Integration.Tests\CrudStudentsFile.Infrastructure.Repository.Integration.Tests.csproj", "{B32678A3-FD28-4068-ADD4-E2C5BB3CF7A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudStudentsFile.Domain.GlobalLog", "CrudStudentsFile.Domain.GlobalLog\CrudStudentsFile.Domain.GlobalLog.csproj", "{33261FB2-2E56-4262-860F-95F726F9FC1D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -77,6 +79,10 @@ Global
 		{B32678A3-FD28-4068-ADD4-E2C5BB3CF7A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B32678A3-FD28-4068-ADD4-E2C5BB3CF7A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B32678A3-FD28-4068-ADD4-E2C5BB3CF7A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33261FB2-2E56-4262-860F-95F726F9FC1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33261FB2-2E56-4262-860F-95F726F9FC1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33261FB2-2E56-4262-860F-95F726F9FC1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33261FB2-2E56-4262-860F-95F726F9FC1D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -92,6 +98,7 @@ Global
 		{36831FF3-6ED9-4400-A731-1F90AA89ED69} = {5830AE01-79BA-4F53-9EEF-9D5910CE267F}
 		{6E57B5CE-9E71-4BF5-B44B-55F8D5D765F8} = {3C0507CA-8B42-416A-B52C-C668F5D703D4}
 		{B32678A3-FD28-4068-ADD4-E2C5BB3CF7A1} = {8E4F79C3-2BE4-450B-B4AD-4C5B434A220B}
+		{33261FB2-2E56-4262-860F-95F726F9FC1D} = {465799B9-9114-4DF4-A820-A66D576FD3EF}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1FF64CDE-A247-4C04-82B0-172455D68F8E}
